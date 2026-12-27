@@ -3,6 +3,10 @@
 import time
 import logging
 import json
+import os
+import stat
+from contextlib import ExitStack
+from pathlib import PurePosixPath
 from concurrent import futures
 
 import grpc
@@ -18,6 +22,35 @@ from assets_manager import models
 
 DEFAULT_MAX_RECEIVE_MESSAGE_LENGTH = 90 * 1024 * 1024
 DEFAULT_MAX_SEND_MESSAGE_LENGTH = 90 * 1024 * 1024
+
+
+def read_asset_file(field):
+    try:
+        with field.storage.open(field.name, 'rb') as stream:
+            return stream.read()
+    except FileNotFoundError:
+        archive = os.environ.get('GRPC_MEDIA_READONLY_ROOT')
+        if not archive:
+            raise
+
+    path = PurePosixPath(field.name)
+    if path.is_absolute() or '..' in path.parts or not path.parts:
+        raise ValueError('Invalid relative media path')
+
+    # Resolve each component beneath the archive without following symlinks.
+    directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    with ExitStack() as stack:
+        directory = os.open(archive, directory_flags)
+        stack.callback(os.close, directory)
+        for part in path.parts[:-1]:
+            directory = os.open(part, directory_flags, dir_fd=directory)
+            stack.callback(os.close, directory)
+        fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                     dir_fd=directory)
+        with os.fdopen(fd, 'rb') as stream:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                raise ValueError('Expected a regular media file')
+            return stream.read()
 
 
 class Asset(opac_pb2_grpc.AssetServiceServicer):
@@ -44,13 +77,13 @@ class Asset(opac_pb2_grpc.AssetServiceServicer):
             raise
         else:
             try:
-                fp = open(asset.file.path, 'rb')
+                content = read_asset_file(asset.file)
             except IOError as e:
                 logging.error(e)
-                context.set_details(e)
+                context.set_details(str(e))
                 raise
 
-            return opac_pb2.Asset(file=fp.read(),
+            return opac_pb2.Asset(file=content,
                                   filename=asset.filename,
                                   type=asset.type,
                                   metadata=json.dumps(asset.metadata),
@@ -231,7 +264,7 @@ class AssetBucket(opac_pb2_grpc.BucketServiceServicer):
 
         for ret in result:
             asset = opac_pb2.Asset()
-            asset.file = ret.file.read()
+            asset.file = read_asset_file(ret.file)
             asset.filename = ret.filename
             asset.type = ret.type
             asset.metadata = json.dumps(ret.metadata)
