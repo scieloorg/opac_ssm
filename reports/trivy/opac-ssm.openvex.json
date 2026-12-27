@@ -3,7 +3,7 @@
   "@id": "urn:uuid:f7d9a87e-b4ff-46cc-a9cd-be847ca3d05d",
   "author": "Codex",
   "timestamp": "2026-12-27T15:15:42Z",
-  "version": 3,
+  "version": 4,
   "statements": [
     {
       "vulnerability": {
@@ -59,6 +59,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
@@ -176,6 +192,40 @@
               "@id": "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libncursesw6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libtinfo6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/ncurses-base@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=all&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libncursesw6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libtinfo6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/ncurses-base@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=all&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -229,6 +279,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
@@ -292,6 +358,22 @@
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -345,6 +427,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
@@ -408,6 +506,22 @@
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -461,6 +575,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
@@ -524,6 +654,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -577,6 +723,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -640,6 +802,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -693,6 +871,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -756,6 +950,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -814,6 +1024,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -867,6 +1093,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
@@ -932,6 +1174,22 @@
               "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "not_affected",
@@ -987,6 +1245,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
@@ -1052,6 +1326,22 @@
               "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "not_affected",
@@ -1093,6 +1383,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
@@ -1172,6 +1478,34 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
@@ -1267,6 +1601,34 @@
               "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -1340,6 +1702,34 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
@@ -1435,6 +1825,34 @@
               "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -1478,6 +1896,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -1531,6 +1965,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -1574,6 +2024,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -1627,6 +2093,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -1675,6 +2157,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -1718,6 +2216,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -1795,6 +2309,34 @@
               "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.10-1~deb13u1%2Bdhi1?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1%2Bdhi1%2Bssm1?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl@3.5.10-1~deb13u1%2Bdhi1?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.10-1~deb13u1%2Bdhi1?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1%2Bdhi1%2Bssm1?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl@3.5.10-1~deb13u1%2Bdhi1?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.10-1~deb13u1%2Bdhi1?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -1838,6 +2380,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
@@ -1927,6 +2485,34 @@
               "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -1970,6 +2556,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
@@ -2023,6 +2625,22 @@
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -2066,6 +2684,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
@@ -2119,6 +2753,22 @@
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -2162,6 +2812,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
@@ -2215,6 +2881,22 @@
               "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libexpat1@2.9.0-1~deb13u1%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -2258,6 +2940,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
@@ -2311,6 +3009,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -2354,6 +3068,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -2407,6 +3137,22 @@
               "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -2450,6 +3196,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
@@ -2503,6 +3265,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -2546,6 +3324,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -2599,6 +3393,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -2642,6 +3452,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -2695,6 +3521,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -2738,6 +3580,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -2791,6 +3649,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -2834,6 +3708,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -2887,6 +3777,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -2930,6 +3836,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -2983,6 +3905,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -3026,6 +3964,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -3079,6 +4033,22 @@
               "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -3122,6 +4092,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libbz2-1.0@1.0.8-6%2Bdeb13u0%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libbz2-1.0@1.0.8-6%2Bdeb13u0%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libbz2-1.0@1.0.8-6%2Bdeb13u0%2Bdhi3?arch=arm64&distro=debian-13.8"
@@ -3175,6 +4161,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -3218,6 +4220,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -3307,6 +4325,34 @@
               "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -3379,6 +4425,34 @@
               "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.10-1~deb13u1%2Bdhi1?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1%2Bdhi1%2Bssm1?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl@3.5.10-1~deb13u1%2Bdhi1?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.10-1~deb13u1%2Bdhi1?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1%2Bdhi1%2Bssm1?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl@3.5.10-1~deb13u1%2Bdhi1?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.10-1~deb13u1%2Bdhi1?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ]
     },
@@ -3398,6 +4472,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
@@ -3429,6 +4519,22 @@
               "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "under_investigation",
@@ -3450,6 +4556,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
@@ -3481,6 +4603,22 @@
               "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "under_investigation",
@@ -3502,6 +4640,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
@@ -3533,6 +4687,22 @@
               "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "under_investigation",
@@ -3554,6 +4724,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6%2Bdhi3?arch=arm64&distro=debian-13.8"
@@ -3585,6 +4771,22 @@
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
             }
           ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "under_investigation",
@@ -3606,6 +4808,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1%2Bdhi5?arch=arm64&distro=debian-13.8"
@@ -3681,6 +4899,40 @@
         },
         {
           "@id": "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libncursesw6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libtinfo6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/ncurses-base@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=all&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libncursesw6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libtinfo6@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/ncurses-base@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=all&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2%2Bdeb13u0%2Bdhi6?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -3702,6 +4954,22 @@
         },
         {
           "@id": "pkg:oci/opac_ssm@sha256:efb94884255fdf629d5baccf60b8a7b7f1fbc8678abb788488534324604796fc?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
           "subcomponents": [
             {
               "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
@@ -3765,6 +5033,34 @@
         },
         {
           "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/gcc-14-base@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libgcc-s1@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19%2Bdeb13u0%2Bdhi9?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -3797,6 +5093,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -3841,6 +5153,34 @@
         },
         {
           "@id": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1%2Bdhi1%2Bssm1?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1%2Bdhi1%2Bssm1?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl@3.5.10-1~deb13u1%2Bdhi1?arch=amd64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.10-1~deb13u1%2Bdhi1?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1%2Bdhi1%2Bssm1?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl@3.5.10-1~deb13u1%2Bdhi1?arch=arm64&distro=debian-13.8"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.10-1~deb13u1%2Bdhi1?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "not_affected",
@@ -3875,6 +5215,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -3907,6 +5263,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -3939,6 +5311,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -3971,6 +5359,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4003,6 +5407,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4035,6 +5455,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4067,6 +5503,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4099,6 +5551,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4131,6 +5599,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4163,6 +5647,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4195,6 +5695,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4227,6 +5743,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4259,6 +5791,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4291,6 +5839,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4323,6 +5887,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4355,6 +5935,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4387,6 +5983,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4419,6 +6031,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4451,6 +6079,22 @@
         },
         {
           "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libsqlite3-0@3.55.0-1%2Bssm2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4486,6 +6130,22 @@
         },
         {
           "@id": "pkg:deb/debian/liblzma5@5.8.5-2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/liblzma5@5.8.5-2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/liblzma5@5.8.5-2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4521,6 +6181,22 @@
         },
         {
           "@id": "pkg:deb/debian/liblzma5@5.8.5-2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/liblzma5@5.8.5-2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/liblzma5@5.8.5-2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4556,6 +6232,22 @@
         },
         {
           "@id": "pkg:deb/debian/liblzma5@5.8.5-2?arch=arm64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/liblzma5@5.8.5-2?arch=amd64&distro=debian-13.8"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/liblzma5@5.8.5-2?arch=arm64&distro=debian-13.8"
+            }
+          ]
         }
       ],
       "status": "fixed",
@@ -4587,7 +6279,33 @@
       "status": "affected",
       "status_notes": "O backend do wheel carregou OpenSSL 4.1.1 nas duas arquiteturas. https://openssl-library.org/news/secadv/20261222.txt",
       "action_statement": "Atualizar o wheel para uma distribuição com OpenSSL 4.1.2 ou posterior e verificar a versão carregada em ambas as imagens."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://security-tracker.debian.org/tracker/CVE-2026-121481",
+        "name": "CVE-2026-121481"
+      },
+      "status": "fixed",
+      "products": [
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:a8c540a2614d2059f8d5da520103f837d47aafca4ba47fbef9fbfa84097d7790?arch=amd64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/cryptography@51.0.1"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/opac_ssm@sha256:1015a90a5449b190eddc8794beb3dfddd92f1165d70c6d94a6b2969c403be0ff?arch=arm64&repository_url=index.docker.io%2Flibrary%2Fopac_ssm",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/cryptography@51.0.1"
+            }
+          ]
+        }
+      ],
+      "status_notes": "O wheel 51.0.1 foi recompilado a partir da fonte e usa as bibliotecas compartilhadas do OpenSSL 3.5.10. O backend foi verificado diretamente em ambas as imagens. A série 3.5 não é afetada segundo https://openssl-library.org/news/secadv/20261222.txt"
     }
   ],
-  "last_updated": "2026-12-27T15:52:02Z"
+  "last_updated": "2026-12-27T16:39:58Z"
 }

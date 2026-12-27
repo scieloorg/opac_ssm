@@ -1,20 +1,28 @@
 FROM python:3.11-slim-trixie AS base
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
+FROM base AS runtime-fix-tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential debhelper libexpat1-dev pkgconf tcl8.6-dev xz-utils quilt \
+    && rm -rf /var/lib/apt/lists/*
+
+FROM runtime-fix-tools AS cryptography-wheel
+# Build against the shared OpenSSL 3.5 ABI used by the production runtime.
+ADD --checksum=sha256:1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483 https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz /src/cryptography-51.0.1.tar.gz
+RUN apt-get update && apt-get install -y --no-install-recommends cargo libssl-dev libffi-dev \
+    && OPENSSL_NO_VENDOR=1 pip wheel --no-cache-dir --no-deps --wheel-dir=/wheels /src/cryptography-51.0.1.tar.gz \
+    && rm -rf /var/lib/apt/lists/*
+
 FROM base AS builder
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 COPY requirements /requirements
 ARG REQUIREMENTS_FILE=production.txt
-RUN pip install --no-cache-dir -r "/requirements/${REQUIREMENTS_FILE}" \
+RUN --mount=type=bind,from=cryptography-wheel,source=/wheels,target=/wheels \
+    pip install --no-cache-dir /wheels/cryptography-*.whl -r "/requirements/${REQUIREMENTS_FILE}" \
     && pip uninstall -y setuptools wheel && pip check && pip uninstall -y pip \
     && ln -sfn /usr/bin/python3.11 /opt/venv/bin/python \
     && sed -i 's|/usr/local/bin|/usr/bin|g' /opt/venv/pyvenv.cfg
-
-FROM base AS runtime-fix-tools
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential debhelper libexpat1-dev pkgconf tcl8.6-dev xz-utils quilt \
-    && rm -rf /var/lib/apt/lists/*
 
 FROM runtime-fix-tools AS runtime-fixes
 COPY docker/sqlite/ /fixes/sqlite/

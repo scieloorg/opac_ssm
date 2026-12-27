@@ -67,6 +67,8 @@ estão em ``reports/trivy/triagem-altas.md``. A triagem das 59 ocorrências
 médias, o VEX atualizado e os resultados por arquitetura estão em
 ``reports/trivy/triagem-medias.md``. A revisão das ocorrências baixas e de
 severidade desconhecida está em ``reports/trivy/triagem-baixas-desconhecidas.md``.
+A correção do wheel de produção do cryptography e a versão do OpenSSL
+carregada em cada arquitetura estão em ``reports/trivy/cryptography-openssl.md``.
 
 Para atualizar uma instalação existente:
 
