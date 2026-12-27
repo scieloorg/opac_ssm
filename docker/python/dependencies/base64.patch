@@ -1,0 +1,127 @@
+--- a/django/core/signing.py
++++ b/django/core/signing.py
+@@ -34,6 +34,7 @@
+ """
+ 
+ import base64
++from opac_ssm_base64 import decode_url_token
+ import datetime
+ import json
+ import time
+@@ -91,8 +92,7 @@
+ 
+ 
+ def b64_decode(s):
+-    pad = b"=" * (-len(s) % 4)
+-    return base64.urlsafe_b64decode(s + pad)
++    return decode_url_token(s)
+ 
+ 
+ def base64_hmac(salt, value, key, algorithm="sha1"):
+--- a/django/utils/http.py
++++ b/django/utils/http.py
+@@ -1,4 +1,5 @@
+ import base64
++from opac_ssm_base64 import decode_url_token
+ import codecs
+ import re
+ import unicodedata
+@@ -193,7 +194,7 @@
+     """
+     s = s.encode()
+     try:
+-        return base64.urlsafe_b64decode(s.ljust(len(s) + len(s) % 4, b"="))
++        return decode_url_token(s)
+     except (LookupError, BinasciiError) as e:
+         raise ValueError(e)
+ 
+--- a/jwt/utils.py
++++ b/jwt/utils.py
+@@ -1,4 +1,5 @@
+ import base64
++from opac_ssm_base64 import decode_url_token
+ import binascii
+ import re
+ from typing import Optional, Union
+@@ -23,14 +24,7 @@
+ 
+ 
+ def base64url_decode(input: Union[bytes, str]) -> bytes:
+-    input_bytes = force_bytes(input)
+-
+-    rem = len(input_bytes) % 4
+-
+-    if rem > 0:
+-        input_bytes += b"=" * (4 - rem)
+-
+-    return base64.urlsafe_b64decode(input_bytes)
++    return decode_url_token(force_bytes(input))
+ 
+ 
+ def base64url_encode(input: bytes) -> bytes:
+--- a/kombu/utils/json.py
++++ b/kombu/utils/json.py
+@@ -118,7 +118,7 @@
+ _encoders: dict[type, tuple[str | None, EncoderT]] = {}
+ _decoders: dict[str, DecoderT] = {
+     "bytes": lambda o: o.encode("utf-8"),
+-    "base64": lambda o: base64.b64decode(o.encode("utf-8")),
++    "base64": lambda o: base64.b64decode(b"".join(o.encode("ascii").split()), validate=True),
+ }
+ 
+ 
+--- a/kombu/transport/virtual/base.py
++++ b/kombu/transport/virtual/base.py
+@@ -71,7 +71,7 @@
+         return bytes_to_str(base64.b64encode(str_to_bytes(s)))
+ 
+     def decode(self, s):
+-        return base64.b64decode(str_to_bytes(s))
++        return base64.b64decode(b"".join(str_to_bytes(s).split()), validate=True)
+ 
+ 
+ class NotEquivalentError(Exception):
+--- a/django/http/multipartparser.py
++++ b/django/http/multipartparser.py
+@@ -230,9 +230,9 @@
+                         raw_data = field_stream.read(size=read_size)
+                         num_bytes_read += len(raw_data)
+                         try:
+-                            data = base64.b64decode(raw_data)
+-                        except binascii.Error:
+-                            data = raw_data
++                            data = base64.b64decode(b"".join(raw_data.split()), validate=True)
++                        except binascii.Error as exc:
++                            raise MultiPartParserError("Could not decode base64 data.") from exc
+                     else:
+                         data = field_stream.read(size=read_size)
+                         num_bytes_read += len(data)
+@@ -299,6 +299,7 @@
+                                 break
+ 
+                         base64_remainder = b""
++                        base64_finished = False
+                         for chunk in field_stream:
+                             if transfer_encoding == "base64":
+                                 # We only special-case base64 transfer encoding
+@@ -310,15 +311,17 @@
+                                 stripped_chunk = base64_remainder + b"".join(
+                                     chunk.split()
+                                 )
++                                if base64_finished and stripped_chunk:
++                                    raise MultiPartParserError("Unexpected data after base64 padding.")
+                                 aligned_length = len(stripped_chunk) // 4 * 4
+                                 base64_remainder = stripped_chunk[aligned_length:]
+                                 if not aligned_length:
+                                     continue
+ 
+                                 try:
+-                                    chunk = base64.b64decode(
+-                                        stripped_chunk[:aligned_length]
+-                                    )
++                                    encoded = stripped_chunk[:aligned_length]
++                                    chunk = base64.b64decode(encoded, validate=True)
++                                    base64_finished = encoded.endswith(b"=")
+                                 except Exception as exc:
+                                     # Since this is only a chunk, any error is
+                                     # an unfixable error.

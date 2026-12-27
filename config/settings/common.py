@@ -32,6 +32,7 @@ DJANGO_APPS = (
     'django.contrib.admin',
 )
 THIRD_PARTY_APPS = (
+    'crispy_bootstrap3',
     'crispy_forms',  # Form layouts
     'allauth',  # registration
     'allauth.account',  # registration
@@ -60,6 +61,7 @@ MIDDLEWARE = (
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 )
@@ -109,8 +111,8 @@ DATABASES = {
 # Running test connect to postgres
 if 'test' in sys.argv or 'test_coverage' in sys.argv:
 
-    DATABASES['default']['HOST'] = env('POSTGRES_HOST', default='postgres')
-    DATABASES['default']['PORT'] = env('POSTGRES_PORT', default='5432')
+    DATABASES['default']['HOST'] = env('POSTGRES_HOST', default=DATABASES['default'].get('HOST', ''))
+    DATABASES['default']['PORT'] = env('POSTGRES_PORT', default=DATABASES['default'].get('PORT', ''))
 
 DATABASES['default']['ATOMIC_REQUESTS'] = True
 
@@ -132,7 +134,7 @@ SITE_ID = 1
 USE_I18N = True
 
 # See: https://docs.djangoproject.com/en/dev/ref/settings/#use-l10n
-USE_L10N = True
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
 # See: https://docs.djangoproject.com/en/dev/ref/settings/#use-tz
 USE_TZ = True
@@ -238,8 +240,8 @@ AUTHENTICATION_BACKENDS = (
 )
 
 # Some really nice defaults
-ACCOUNT_AUTHENTICATION_METHOD = 'username'
-ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_LOGIN_METHODS = {'username'}
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
 ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
 
 ACCOUNT_ALLOW_REGISTRATION = env.bool('DJANGO_ACCOUNT_ALLOW_REGISTRATION', True)
@@ -252,18 +254,11 @@ AUTH_USER_MODEL = 'users.User'
 LOGIN_REDIRECT_URL = 'users:redirect'
 LOGIN_URL = 'account_login'
 
-# SLUGLIFIER
-AUTOSLUG_SLUGIFY_FUNCTION = 'slugify.slugify'
-
 # CELERY
 INSTALLED_APPS += ('opac_ssm.taskapp.celery.CeleryConfig',)
-# if you are not using the django database broker (e.g. rabbitmq, redis, memcached), you can remove the next line.
-INSTALLED_APPS += ('kombu.transport.django',)
-BROKER_URL = env('CELERY_BROKER_URL', default='django://')
-if BROKER_URL == 'django://':
-    CELERY_RESULT_BACKEND = 'redis://'
-else:
-    CELERY_RESULT_BACKEND = BROKER_URL
+CELERY_BROKER_URL = env('CELERY_BROKER_URL', default='redis://localhost:6379/0')
+CELERY_RESULT_BACKEND = env('CELERY_RESULT_BACKEND', default=CELERY_BROKER_URL)
+CELERY_BEAT_SCHEDULE_FILENAME = env('CELERY_BEAT_SCHEDULE_FILENAME', default='celerybeat-schedule')
 # END CELERY
 
 
@@ -278,7 +273,7 @@ HAYSTACK_CONNECTIONS_INDEX = env('HAYSTACK_CONNECTIONS_INDEX', default='opac_ssm
 
 HAYSTACK_CONNECTIONS = {
     'default': {
-        'ENGINE': 'haystack.backends.elasticsearch_backend.ElasticsearchSearchEngine',
+        'ENGINE': 'haystack.backends.elasticsearch7_backend.Elasticsearch7SearchEngine',
         'URL': 'http://{host}:{port}/'.format(host=HAYSTACK_CONNECTIONS_HOST, port=HAYSTACK_CONNECTIONS_PORT),
         'INDEX_NAME': HAYSTACK_CONNECTIONS_INDEX,
     },
@@ -298,7 +293,7 @@ GRPC_MAX_RECEIVE_MESSAGE_LENGTH = env.int('GRPC_MAX_RECEIVE_MESSAGE_LENGTH', def
 GRPC_MAX_SEND_MESSAGE_LENGTH = env.int('GRPC_MAX_SEND_MESSAGE_LENGTH', default=90 * 1024 * 1024)
 
 
-FILE_UPLOAD_MAX_MEMORY_SIZE = env('DJANGO_FILE_UPLOAD_MAX_MEMORY_SIZE', default=2621440)  # 2.5MB
+FILE_UPLOAD_MAX_MEMORY_SIZE = env.int('DJANGO_FILE_UPLOAD_MAX_MEMORY_SIZE', default=2621440)  # 2.5MB
 
 # Mail settings
 # ------------------------------------------------------------------------------

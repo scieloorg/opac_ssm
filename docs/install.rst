@@ -1,4 +1,6 @@
-Install
-=========
+Instalação
+==========
 
-This is where you write how to get a new laptop to run this project.
+Os pré-requisitos, os comandos para desenvolvimento e o procedimento de
+atualização estão na seção “Ambiente e atualização” do `README do SSM
+<https://github.com/scieloorg/opac_ssm/blob/master/README.rst>`_.

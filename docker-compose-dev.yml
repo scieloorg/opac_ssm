@@ -1,38 +1,39 @@
-version: '2'
-
 services:
 
   elasticsearch:
-    image: elasticsearch:2
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.29
+    environment:
+      - discovery.type=single-node
     restart: always
     ports:
       - "9200:9200"
       - "9300:9300"
     volumes:
-      - ./data/index:/usr/share/elasticsearch/data
+      - ./data/index-es7:/usr/share/elasticsearch/data
       - /etc/localtime:/etc/localtime:ro
 
   postgres:
-    image: postgres:9.6
+    image: postgres:16
     restart: always
     environment:
       - POSTGRES_USER=postgres_user
       - POSTGRES_PASSWORD=postgres_pass
     volumes:
-      - ./pg_data_dev:/var/lib/postgresql/data
+      - ./pg_data_dev_pg16:/var/lib/postgresql/data
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 5432:5432
 
   pgbouncer:
-    image: gavinmroy/alpine-pgbouncer:latest
+    image: edoburu/pgbouncer:v1.24.1-p1
     restart: always
-    user: pgbouncer
-    volumes:
-      - ./config/pgbouncer:/etc/pgbouncer:ro
-      - /etc/localtime:/etc/localtime:ro
-    links:
-      - postgres
+    environment:
+      DB_HOST: postgres
+      DB_USER: postgres_user
+      DB_PASSWORD: postgres_pass
+      DB_NAME: postgres_user
+      LISTEN_PORT: 6432
+      AUTH_TYPE: scram-sha-256
     depends_on:
       - postgres
     ports:
@@ -90,7 +91,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
 
   redis:
-    image: scieloorg/redis
+    image: redis:7-alpine
     user: redis
     restart: always
     volumes:
@@ -111,7 +112,7 @@ services:
       - pgbouncer
       - redis
       - elasticsearch
-    command: celery -A opac_ssm.taskapp worker -l DEBUG
+    command: celery -A opac_ssm.taskapp.celery:app worker -l DEBUG
     environment:
       - POSTGRES_USER=postgres_user
       - POSTGRES_PASSWORD=postgres_pass
@@ -147,7 +148,7 @@ services:
     depends_on:
       - pgbouncer
       - redis
-    command: celery -A opac_ssm.taskapp beat -l DEBUG
+    command: celery -A opac_ssm.taskapp.celery:app beat -l DEBUG
     environment:
       - POSTGRES_USER=postgres_user
       - POSTGRES_PASSWORD=postgres_pass

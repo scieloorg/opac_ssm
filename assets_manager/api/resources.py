@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from django.conf.urls import url
+from django.urls import re_path
 from django.core.paginator import Paginator, InvalidPage
 from django.http import Http404
 from haystack.inputs import Raw
@@ -33,7 +33,7 @@ class SearchableModelResource(ModelResource):
         Append /search url segment and call self.get_search method
         """
         return [
-            url(
+            re_path(
                 r"^(?P<resource_name>%s)/search%s$" % (self._meta.resource_name, trailing_slash),
                 self.wrap_view('get_search'),
                 name="api_get_search"

@@ -4,7 +4,6 @@ from uuid import uuid4
 from django.db import models
 from django.conf import settings
 from django.contrib.sites.models import Site
-from django.contrib.postgres.fields import JSONField
 
 from django.db.models.signals import pre_delete, pre_save
 from django.dispatch.dispatcher import receiver
@@ -45,9 +44,9 @@ class Asset(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    metadata = JSONField(null=True, blank=True, db_index=True)
+    metadata = models.JSONField(null=True, blank=True, db_index=True)
 
-    bucket = models.ForeignKey(AssetBucket, null=True, blank=False, db_index=True)
+    bucket = models.ForeignKey(AssetBucket, on_delete=models.CASCADE, null=True, blank=False, db_index=True)
 
     checksum = models.CharField(max_length=64, null=False, blank=False,
                                 editable=False, db_index=True)

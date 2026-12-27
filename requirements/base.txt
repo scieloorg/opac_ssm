@@ -1,59 +1,16 @@
-# Wheel 0.25+ needed to install certain packages on CPython 3.5+
-# like Pillow and psycopg2
-# See http://bitly.com/wheel-building-fails-CPython-35
-# Verified bug on Python 3.5.1
-wheel==0.31.1
-
-# Bleeding edge Django
-django==1.11.16
-
-# Configuration
-django-environ==0.4.5
-whitenoise==3.3.1
-
-# Forms
-django-braces==1.13.0
-django-crispy-forms==1.7.2
-
-# Models
-django-model-utils==3.1.2
-
-# Images
-Pillow==5.2.0
-
-# For user registration, either via email or social
-# Well-built with regular release cycles!
-django-allauth==0.36.0
-
-# Python-PostgreSQL Database Adapter
-psycopg2==2.7.5
-
-# Unicode slugification
-awesome-slugify==1.6.5
-
-# Time zones support
-pytz==2018.5
-
-# Redis support
-django-redis==4.9.0
-redis==2.10.6
-
-# celery
-celery==3.1.24
-
-# Your custom requirements go here
-
-# haystack and elasticsearch
-django-haystack==2.8.1
-elasticsearch==5.2.0
-
-# grpc
-grpcio==1.15.0
-grpcio-tools==1.15.0
-grpcio-health-checking==1.15.0
-
-# Raven is the Sentry client
-raven==6.9.0
-
-# Django tasty pie
-django-tastypie==0.14.1
+Django==5.2.20
+django-environ==0.14.0
+whitenoise==6.12.0
+django-crispy-forms==2.7
+crispy-bootstrap3==2024.1
+django-allauth[socialaccount]==65.23.4
+psycopg2-binary==2.9.13
+django-redis==6.0.0
+redis==5.3.1
+celery[redis]==5.6.3
+django-haystack==3.4.0
+elasticsearch==7.17.13
+grpcio==1.76.0
+grpcio-health-checking==1.76.0
+sentry-sdk[django,celery]==2.78.0
+django-tastypie==0.15.1

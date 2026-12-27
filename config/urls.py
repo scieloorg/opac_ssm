@@ -2,7 +2,7 @@
 from __future__ import unicode_literals
 
 from django.conf import settings
-from django.conf.urls import include, url
+from django.urls import include, re_path
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.views.generic import TemplateView
@@ -23,24 +23,24 @@ v1_api.register(AssetBucketResource())
 
 
 urlpatterns = [
-    url(r'^$', home, name='home'),
-    url(r'^about/$', TemplateView.as_view(template_name='pages/about.html'), name='about'),
+    re_path(r'^$', home, name='home'),
+    re_path(r'^about/$', TemplateView.as_view(template_name='pages/about.html'), name='about'),
 
     # Django Admin, use {% url 'admin:index' %}
-    url(settings.ADMIN_URL, admin.site.urls),
+    re_path(settings.ADMIN_URL, admin.site.urls),
 
     # User management
-    url(r'^users/', include('opac_ssm.users.urls', namespace='users')),
-    url(r'^accounts/', include('allauth.urls')),
+    re_path(r'^users/', include('opac_ssm.users.urls', namespace='users')),
+    re_path(r'^accounts/', include('allauth.urls')),
 
     # Your stuff: custom urls includes go here
-    url(r'^search/', include('haystack.urls')),
+    re_path(r'^search/', include('haystack.urls')),
 
     # Assets Manager
-    url(r'^assets/', include('assets_manager.urls')),
+    re_path(r'^assets/', include('assets_manager.urls')),
 
     # API
-    url(r'^api/', include(v1_api.urls)),
+    re_path(r'^api/', include(v1_api.urls)),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
@@ -49,15 +49,15 @@ if settings.DEBUG:
     # This allows the error pages to be debugged during development, just visit
     # these url in browser to see how these error pages look like.
     urlpatterns += [
-        url(r'^400/$', default_views.bad_request, kwargs={'exception': Exception('Bad Request!')}),
-        url(r'^403/$', default_views.permission_denied, kwargs={'exception': Exception('Permission Denied')}),
-        url(r'^404/$', default_views.page_not_found, kwargs={'exception': Exception('Page not Found')}),
-        url(r'^500/$', default_views.server_error),
+        re_path(r'^400/$', default_views.bad_request, kwargs={'exception': Exception('Bad Request!')}),
+        re_path(r'^403/$', default_views.permission_denied, kwargs={'exception': Exception('Permission Denied')}),
+        re_path(r'^404/$', default_views.page_not_found, kwargs={'exception': Exception('Page not Found')}),
+        re_path(r'^500/$', default_views.server_error),
     ]
 
     if 'debug_toolbar' in settings.INSTALLED_APPS:
         import debug_toolbar
 
         urlpatterns += [
-            url(r'^__debug__/', include(debug_toolbar.urls)),
+            re_path(r'^__debug__/', include(debug_toolbar.urls)),
         ]

@@ -37,6 +37,60 @@ Static Storage Management for OPAC website
 :License: BSD
 
 
+Ambiente e atualização
+======================
+
+O SSM usa Python 3.11, Django 5.2, Celery 5, PostgreSQL 16,
+Redis 7 e Elasticsearch 7.17. O contrato gRPC está em
+``grpc_ssm/opac.proto``. O cliente do OPAC Proc usa esse contrato.
+
+Para iniciar um ambiente de desenvolvimento vazio, execute
+``make dev_compose_build`` e ``make dev_compose_up``. O serviço Django aplica
+as migrações ao iniciar. Execute a suíte com ``make dev_compose_django_test``.
+Para preparar a imagem usada pelo Compose de produção, execute
+``docker build -t opac_ssm:local .`` ou configure ``OPAC_SSM_IMAGE`` com
+a referência da imagem publicada.
+
+A imagem de produção usa Docker Hardened Images com Python 3.11 e Debian
+13. O processo usa o UID/GID 999. Os diretórios de mídia, arquivos
+estáticos e estado do Celery Beat precisam permitir escrita para esse
+usuário. A agenda fica em ``/var/lib/opac-ssm/celerybeat-schedule``.
+Se a instalação mantém a agenda em volume, monte-o em
+``/var/lib/opac-ssm`` ou configure ``CELERY_BEAT_SCHEDULE_FILENAME`` com o
+caminho já utilizado. Para gerar os módulos gRPC, use a imagem de
+desenvolvimento com ``python manage.py gen_pb_files`` no diretório do projeto.
+
+Os relatórios da varredura de vulnerabilidades com Trivy estão em
+``reports/trivy/``, com os resultados antes e depois para amd64 e arm64.
+A análise das 17 CVEs altas, as fontes dos backports e a nova varredura
+estão em ``reports/trivy/triagem-altas.md``. A triagem das 59 ocorrências
+médias, o VEX atualizado e os resultados por arquitetura estão em
+``reports/trivy/triagem-medias.md``. A revisão das ocorrências baixas e de
+severidade desconhecida está em ``reports/trivy/triagem-baixas-desconhecidas.md``.
+A correção do wheel de produção do cryptography e a versão do OpenSSL
+carregada em cada arquitetura estão em ``reports/trivy/cryptography-openssl.md``.
+
+Para atualizar uma instalação existente:
+
+#. Pause os produtores e aguarde a conclusão das tarefas Celery. Suspenda
+   as escritas e faça backup do banco com ``pg_dump -Fc`` e da mídia
+   indicada por ``DJANGO_MEDIA_ROOT``. Guarde também a configuração e as
+   imagens da versão anterior.
+#. Restaure o dump com ``pg_restore --exit-on-error --no-owner`` em um banco
+   PostgreSQL 16 vazio. Os arquivos Compose usam novos diretórios para o
+   PostgreSQL e o índice. Configure todos os serviços para acessar a mesma
+   cópia da mídia e preserve os caminhos relativos dos arquivos.
+#. Com os serviços auxiliares disponíveis, execute
+   ``docker compose run --rm django python manage.py migrate`` e
+   ``docker compose run --rm django python manage.py rebuild_index --noinput``.
+#. Confira as contagens de ativos e buckets, leia uma amostra de arquivos
+   pelo UUID original e compare os checksums. Faça um envio pelo OPAC Proc
+   e confira o estado da tarefa e a consulta por metadados antes de reabrir
+   as escritas.
+#. Para reverter antes da reabertura, volte às imagens, banco, índice e
+   mídia anteriores. Se já houver novas escritas, reconcilie esses dados
+   antes da troca.
+
 Configuração: Variáveis de ambiente:
 ====================================
 
@@ -48,6 +102,7 @@ Docker:
 Database:
 ---------
 
+* ``DATABASE_URL`` - URL completa da conexão, com precedência sobre as variáveis abaixo.
 * ``POSTGRES_USER`` - usuário postgres (requerido)
 * ``POSTGRES_PASSWORD`` - senha do usuário postgres (requerido)
 
@@ -113,6 +168,6 @@ Command to generate GRPC class:
 
 .. code-block:: python
 
-    python -m grpc_tools.protoc -I grpc_ssm --python_out=grpc_ssm --grpc_python_out=grpc_ssm grpc_ssm/opac.proto
+    python manage.py gen_pb_files
 
 

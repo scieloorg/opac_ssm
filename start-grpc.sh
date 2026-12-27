@@ -1,2 +1,2 @@
 #!/bin/sh
-python manage.py grpc_server
+exec python manage.py grpc_server

@@ -24,8 +24,7 @@ def add_bucket(self, bucket_name):
     """
 
     bucket, created = models.AssetBucket.objects.get_or_create(name=bucket_name)
-
-    return (bucket, created)
+    return bucket.name, created
 
 
 @app.task(bind=True)
@@ -137,7 +136,7 @@ def add_asset(self, file, filename, type=None, metadata=None, bucket_name=""):
     if bucket_name == "":
         bucket_name = "UNKNOW"
 
-    bucket, created = add_bucket(bucket_name)
+    bucket, created = models.AssetBucket.objects.get_or_create(name=bucket_name)
 
     if created:
         logger.info("Novo bucket adicionado com o nome: %s", bucket.name)
@@ -253,7 +252,7 @@ def update_asset(self, uuid, file=None, filename=None, type=None, metadata=None,
                 raise
 
         if bucket_name:
-            bucket, created = add_bucket(bucket_name)
+            bucket, created = models.AssetBucket.objects.get_or_create(name=bucket_name)
             asset.bucket = bucket
 
             if created:

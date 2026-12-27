@@ -3,10 +3,14 @@
 import time
 import logging
 import json
+import os
+import stat
+from contextlib import ExitStack
+from pathlib import PurePosixPath
 from concurrent import futures
 
 import grpc
-from grpc_ssm import opac_pb2
+from grpc_ssm import opac_pb2, opac_pb2_grpc
 from grpc_health.v1 import health
 from grpc_health.v1 import health_pb2
 from grpc_health.v1 import health_pb2_grpc
@@ -20,7 +24,36 @@ DEFAULT_MAX_RECEIVE_MESSAGE_LENGTH = 90 * 1024 * 1024
 DEFAULT_MAX_SEND_MESSAGE_LENGTH = 90 * 1024 * 1024
 
 
-class Asset(opac_pb2.AssetServiceServicer):
+def read_asset_file(field):
+    try:
+        with field.storage.open(field.name, 'rb') as stream:
+            return stream.read()
+    except FileNotFoundError:
+        archive = os.environ.get('GRPC_MEDIA_READONLY_ROOT')
+        if not archive:
+            raise
+
+    path = PurePosixPath(field.name)
+    if path.is_absolute() or '..' in path.parts or not path.parts:
+        raise ValueError('Invalid relative media path')
+
+    # Resolve each component beneath the archive without following symlinks.
+    directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    with ExitStack() as stack:
+        directory = os.open(archive, directory_flags)
+        stack.callback(os.close, directory)
+        for part in path.parts[:-1]:
+            directory = os.open(part, directory_flags, dir_fd=directory)
+            stack.callback(os.close, directory)
+        fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                     dir_fd=directory)
+        with os.fdopen(fd, 'rb') as stream:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                raise ValueError('Expected a regular media file')
+            return stream.read()
+
+
+class Asset(opac_pb2_grpc.AssetServiceServicer):
 
     def add_asset(self, request, context):
         """
@@ -44,13 +77,13 @@ class Asset(opac_pb2.AssetServiceServicer):
             raise
         else:
             try:
-                fp = open(asset.file.path, 'rb')
+                content = read_asset_file(asset.file)
             except IOError as e:
                 logging.error(e)
-                context.set_details(e)
+                context.set_details(str(e))
                 raise
 
-            return opac_pb2.Asset(file=fp.read(),
+            return opac_pb2.Asset(file=content,
                                   filename=asset.filename,
                                   type=asset.type,
                                   metadata=json.dumps(asset.metadata),
@@ -173,7 +206,7 @@ class Asset(opac_pb2.AssetServiceServicer):
         return assets
 
 
-class AssetBucket(opac_pb2.BucketServiceServicer):
+class AssetBucket(opac_pb2_grpc.BucketServiceServicer):
 
     def add_bucket(self, request, context):
         """
@@ -231,7 +264,7 @@ class AssetBucket(opac_pb2.BucketServiceServicer):
 
         for ret in result:
             asset = opac_pb2.Asset()
-            asset.file = ret.file.read()
+            asset.file = read_asset_file(ret.file)
             asset.filename = ret.filename
             asset.type = ret.type
             asset.metadata = json.dumps(ret.metadata)
@@ -292,8 +325,8 @@ def serve(host='[::]', port=5000, max_workers=4,
         futures.ThreadPoolExecutor(max_workers=max_workers),
         options=options)
 
-    opac_pb2.add_AssetServiceServicer_to_server(Asset(), server)
-    opac_pb2.add_BucketServiceServicer_to_server(AssetBucket(), server)
+    opac_pb2_grpc.add_AssetServiceServicer_to_server(Asset(), server)
+    opac_pb2_grpc.add_BucketServiceServicer_to_server(AssetBucket(), server)
 
     # Health service
     health_pb2_grpc.add_HealthServicer_to_server(servicer, server)

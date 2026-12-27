@@ -2,3 +2,12 @@ celerybeat-schedule
 celerybeat.pid
 pg_data*
 docs
+
+.git
+.env*
+data
+.venv
+**/__pycache__
+staticfiles
+opac_ssm/media
+.pytest_cache

@@ -16,9 +16,10 @@ class MyUserChangeForm(UserChangeForm):
 
 class MyUserCreationForm(UserCreationForm):
 
-    error_message = UserCreationForm.error_messages.update({
+    error_messages = {
+        **UserCreationForm.error_messages,
         'duplicate_username': 'This username has already been taken.'
-    })
+    }
 
     class Meta(UserCreationForm.Meta):
         model = User
@@ -41,4 +42,4 @@ class MyUserAdmin(AuthUserAdmin):
     ) + AuthUserAdmin.fieldsets
     list_display = ('username', 'name', 'is_superuser')
     search_fields = ['name']
-    inlines = AuthUserAdmin.inlines + [ApiKeyInline]
+    inlines = AuthUserAdmin.inlines + (ApiKeyInline,)

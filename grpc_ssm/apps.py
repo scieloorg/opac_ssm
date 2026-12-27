@@ -4,4 +4,4 @@ from django.apps import AppConfig
 
 
 class OpacSsmGrpcConfig(AppConfig):
-    name = 'opac_ssm_grpc'
+    name = 'grpc_ssm'
