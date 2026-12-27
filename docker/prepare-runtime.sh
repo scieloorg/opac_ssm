@@ -33,3 +33,6 @@ done
 printf 'django:x:999:999:Django:/var/lib/opac-ssm:/nonexistent\n' >> "$root/etc/passwd"
 printf 'django:x:999:\n' >> "$root/etc/group"
 install -d -o 999 -g 999 "$root/app/staticfiles" "$root/app/opac_ssm/media" "$root/var/lib/opac-ssm"
+
+# Private working directory for tempfile consumers in the runtime.
+install -d -m 0700 -o 999 -g 999 "$root/var/tmp/opac-ssm"

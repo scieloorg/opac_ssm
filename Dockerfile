@@ -43,12 +43,34 @@ COPY --from=openssl-fix /out/ /fixes/
 COPY docker/prepare-runtime.sh /tmp/prepare-runtime.sh
 RUN sh /tmp/prepare-runtime.sh
 
+# Apply the CPython runtime-only backports outside the final shell-less image.
+FROM runtime-fix-tools AS python-fixes
+COPY docker/python/*.patch /fixes/python/
+RUN --mount=type=bind,from=runtime-packages,source=/runtime/usr/lib/python3.11,target=/stdlib \
+    mkdir -p /out/http && cp /stdlib/http/client.py /stdlib/http/cookiejar.py /stdlib/http/cookies.py /out/http/ \
+    && cp /stdlib/imaplib.py /stdlib/ssl.py /out/ \
+    && for fix in /fixes/python/*.patch; do patch --batch --fuzz=0 -d /out -p2 < "$fix" || exit 1; done
+
+# Patch the pinned dependency sources used by the production venv.
+FROM runtime-fix-tools AS base64-fixes
+COPY docker/python/dependencies/base64.patch /fixes/base64.patch
+RUN --mount=type=bind,from=builder,source=/opt/venv/lib/python3.11/site-packages,target=/deps \
+    mkdir /out && cd /deps && cp --parents django/core/signing.py django/utils/http.py \
+        django/http/multipartparser.py jwt/utils.py kombu/utils/json.py kombu/transport/virtual/base.py /out/ \
+    && patch --forward --batch --fuzz=0 -d /out -p1 < /fixes/base64.patch
+
 FROM scratch
 COPY --from=runtime-packages /runtime/ /
 COPY --from=builder /opt/venv /opt/venv
+COPY --from=base64-fixes /out/ /opt/venv/lib/python3.11/site-packages/
+COPY docker/python/dependencies/opac_ssm_base64.py /opt/venv/lib/python3.11/site-packages/
+COPY --from=python-fixes /out/ /usr/lib/python3.11/
+COPY docker/python/opac-ssm.pth /opt/venv/lib/python3.11/site-packages/opac-ssm.pth
 ENV PATH="/opt/venv/bin:/usr/bin:/bin" \
     HOME=/var/lib/opac-ssm \
     PYTHONUNBUFFERED=1 \
+    PYTHONSAFEPATH=1 \
+    TMPDIR=/var/tmp/opac-ssm \
     PYTHONDONTWRITEBYTECODE=1 \
     CELERY_BEAT_SCHEDULE_FILENAME=/var/lib/opac-ssm/celerybeat-schedule
 
