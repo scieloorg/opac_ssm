@@ -27,57 +27,57 @@ remove_celery_schedule:
 ############################################
 
 dev_compose_build:
-	@docker-compose -f $(COMPOSE_FILE_DEV) build
+	@docker compose -f $(COMPOSE_FILE_DEV) build
 
 dev_compose_up:
-	@docker-compose -f $(COMPOSE_FILE_DEV) up -d
+	@docker compose -f $(COMPOSE_FILE_DEV) up -d
 
 dev_compose_logs:
-	@docker-compose -f $(COMPOSE_FILE_DEV) logs -f
+	@docker compose -f $(COMPOSE_FILE_DEV) logs -f
 
 dev_compose_stop:
-	@docker-compose -f $(COMPOSE_FILE_DEV) stop
+	@docker compose -f $(COMPOSE_FILE_DEV) stop
 
 dev_compose_ps:
-	@docker-compose -f $(COMPOSE_FILE_DEV) ps
+	@docker compose -f $(COMPOSE_FILE_DEV) ps
 
 dev_compose_rm:
-	@docker-compose -f $(COMPOSE_FILE_DEV) rm -f
+	@docker compose -f $(COMPOSE_FILE_DEV) rm -f
 	rm celerybeat.pid
 	rm celerybeat-schedule
 
 dev_compose_django_shell:
-	@docker-compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py shell
+	@docker compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py shell
 
 dev_compose_django_createsuperuser:
-	@docker-compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py createsuperuser
+	@docker compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py createsuperuser
 
 dev_compose_django_bash:
-	@docker-compose -f $(COMPOSE_FILE_DEV) run --rm django bash
+	@docker compose -f $(COMPOSE_FILE_DEV) run --rm django bash
 
 dev_compose_django_test:
-	@docker-compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py test
+	@docker compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py test --settings=config.settings.test
 
 dev_compose_django_fast:
-	@docker-compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py test --failfast
+	@docker compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py test --settings=config.settings.test --failfast
 
 dev_compose_django_makemigrations:
-	@docker-compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py makemigrations
+	@docker compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py makemigrations
 
 dev_compose_django_migrate:
-	@docker-compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py migrate
+	@docker compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py migrate
 
 dev_compose_haystack_clear_index:
-	@docker-compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py clear_index
+	@docker compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py clear_index
 
 dev_compose_haystack_update_index:
-	@docker-compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py update_index
+	@docker compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py update_index
 
 dev_compose_haystack_rebuild_index:
-	@docker-compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py rebuild_index
+	@docker compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py rebuild_index
 
 dev_compose_haystack_haystack_info:
-	@docker-compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py haystack_info
+	@docker compose -f $(COMPOSE_FILE_DEV) run --rm django python manage.py haystack_info
 
 
 # add rebuild index, clean_index, update_index
@@ -91,22 +91,22 @@ travis_compose_build:
 	@echo "[Travis Build] lates commit: " $(OPACSSM_VCS_REF)
 	@echo "[Travis Build] build date: " $(OPACSSM_BUILD_DATE)
 	@echo "[Travis Build] compose file: " $(COMPOSE_FILE_BUILD)
-	@docker-compose -f $(COMPOSE_FILE_BUILD) build
+	@docker compose -f $(COMPOSE_FILE_BUILD) build
 
 travis_compose_up:
-	@docker-compose -f $(COMPOSE_FILE_BUILD) up -d
+	@docker compose -f $(COMPOSE_FILE_BUILD) up -d
 
 travis_compose_django_test:
-	@docker-compose -f $(COMPOSE_FILE_BUILD) run --rm django python manage.py test
+	@docker compose -f $(COMPOSE_FILE_BUILD) run --rm django python manage.py test --settings=config.settings.test
 
 travis_compose_django_test_fast:
-	@docker-compose -f $(COMPOSE_FILE_BUILD) run --rm django python manage.py test --failfast
+	@docker compose -f $(COMPOSE_FILE_BUILD) run --rm django python manage.py test --settings=config.settings.test --failfast
 
 travis_compose_django_collectstatic:
-	@docker-compose -f $(COMPOSE_FILE_BUILD) run --rm django python manage.py collectstatic --no-input
+	@docker compose -f $(COMPOSE_FILE_BUILD) run --rm django python manage.py collectstatic --no-input
 
 travis_compose_django_migrate:
-	@docker-compose -f $(COMPOSE_FILE_BUILD) run --rm django python manage.py migrate
+	@docker compose -f $(COMPOSE_FILE_BUILD) run --rm django python manage.py migrate
 
 travis_run_audit:
 	@docker run \
@@ -151,11 +151,11 @@ release_docker_push:
 #########
 
 generate_grpc:
-	@python3 -m grpc_tools.protoc -I grpc_ssm --python_out=grpc_ssm --grpc_python_out=grpc_ssm grpc_ssm/opac.prot
+	@python3 -m grpc_tools.protoc -I . --python_out=. --grpc_python_out=. grpc_ssm/opac.proto
 
 #########
 ## test #
 #########
 
 test:
-	@python manager test
+	@python manage.py test --settings=config.settings.test

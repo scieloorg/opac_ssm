@@ -1,6 +1,15 @@
-FROM python:3.5
+FROM python:3.11-slim-trixie AS builder
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+COPY requirements /requirements
+ARG REQUIREMENTS_FILE=local.txt
+RUN pip install --no-cache-dir -r "/requirements/${REQUIREMENTS_FILE}" && pip check
 
-ENV PYTHONUNBUFFERED 1
+FROM python:3.11-slim-trixie
+COPY --from=builder /opt/venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+ENV PYTHONUNBUFFERED=1
 
 
 # Build-time metadata as defined at http://label-schema.org
@@ -8,11 +17,11 @@ ARG OPACSSM_BUILD_DATE
 ARG OPACSSM_VCS_REF
 ARG OPACSSM_WEBAPP_VERSION
 
-ENV OPACSSM_BUILD_DATE ${OPACSSM_BUILD_DATE}
-ENV OPACSSM_VCS_REF ${OPACSSM_VCS_REF}
-ENV OPACSSM_WEBAPP_VERSION ${OPACSSM_WEBAPP_VERSION}
+ENV OPACSSM_BUILD_DATE=${OPACSSM_BUILD_DATE}
+ENV OPACSSM_VCS_REF=${OPACSSM_VCS_REF}
+ENV OPACSSM_WEBAPP_VERSION=${OPACSSM_WEBAPP_VERSION}
 
-LABEL org.label-schema.build-date=$BUILD_DATE \
+LABEL org.label-schema.build-date=$OPACSSM_BUILD_DATE \
       org.label-schema.name="OPACSSM WebApp - development build" \
       org.label-schema.description="OPACSSM WebApp main app" \
       org.label-schema.url="https://github.com/scieloorg/opac_ssm/" \
@@ -22,32 +31,13 @@ LABEL org.label-schema.build-date=$BUILD_DATE \
       org.label-schema.version=$OPACSSM_WEBAPP_VERSION \
       org.label-schema.schema-version="1.0"
 
-# Requirements have to be pulled and installed here, otherwise caching won't work
-COPY ./requirements /requirements
-
-RUN pip install -r /requirements/local.txt \
-    && pip install -r /requirements/test.txt \
-    && groupadd -r django \
+RUN groupadd -r django \
     && useradd -r -g django django
 
-COPY ./entrypoint.sh /entrypoint.sh
-COPY ./start-dev.sh /start-dev.sh
-COPY ./start-grpc.sh /start-grpc.sh
-
-RUN sed -i 's/\r//' /entrypoint.sh \
-    && sed -i 's/\r//' /start-dev.sh \
-    && sed -i 's/\r//' /start-grpc.sh \
-    && chmod +x /entrypoint.sh \
-    && chmod +x /start-dev.sh \
-    && chmod +x /start-grpc.sh \
-    && chown django /entrypoint.sh \
-    && chown django /start-dev.sh \
-    && chown django /start-grpc.sh
-
 WORKDIR /app
-
-RUN chown -R django /app
+COPY --chown=django:django . /app
+COPY --chmod=0555 entrypoint.sh start-grpc.sh start-dev.sh /
+RUN mkdir -p /app/opac_ssm/media /app/staticfiles && chown django:django /app /app/opac_ssm/media /app/staticfiles
 
 USER django
-
 ENTRYPOINT ["/entrypoint.sh"]

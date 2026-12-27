@@ -10,7 +10,7 @@ services:
 - docker
 
 before_install:
-- pip install docker-compose
+- docker compose version
 - docker --version
 
 script:

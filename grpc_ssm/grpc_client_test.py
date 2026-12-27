@@ -5,7 +5,7 @@ import os
 import time
 import grpc
 
-import opac_pb2
+from grpc_ssm import opac_pb2, opac_pb2_grpc
 
 SLEEP_TIME = 5
 
@@ -17,7 +17,7 @@ def run():
 
     channel = grpc.insecure_channel('localhost:5000')
 
-    stubAsset = opac_pb2.AssetServiceStub(channel)
+    stubAsset = opac_pb2_grpc.AssetServiceStub(channel)
 
     ###########################################################################
     # Teste asset.add_asset
@@ -25,7 +25,7 @@ def run():
 
     print("Obtendo o arquivo para ser enviado pelo GRPC")
 
-    file = open('sample.txt', 'rb')
+    file = open(os.path.join(os.path.dirname(__file__), 'sample.txt'), 'rb')
 
     filename = os.path.basename(getattr(file, 'name', None))
 
@@ -139,7 +139,7 @@ def run():
 
     print(assets.assets)
 
-    stubBucket = opac_pb2.BucketServiceStub(channel)
+    stubBucket = opac_pb2_grpc.BucketServiceStub(channel)
 
     print("Adicionando um novo bucket")
 

@@ -1,26 +1,21 @@
-# -*- coding: utf-8 -*-
+from pathlib import Path
 
-from django.core.management.base import BaseCommand
-
-from grpc.tools import protoc
+from django.core.management.base import BaseCommand, CommandError
 
 
 class Command(BaseCommand):
-    help = 'Generate PB Files'
+    help = 'Generate Python bindings from the SSM protocol'
 
     def handle(self, *args, **options):
-
-        PATH_PB_FILES = 'grpc_ssm'
-
         try:
-            protoc.main((
-                '',
-                '--proto_path={0}'.format(PATH_PB_FILES),
-                '--python_out={0}'.format(PATH_PB_FILES),
-                '--grpc_python_out={0}'.format(PATH_PB_FILES),
-                '{0}/opac.proto'.format(PATH_PB_FILES)
-            ))
-        except Exception as e:
-            msg = "Error found when generating PB files. Exception: %s"
-            self.stdout.write(msg, str(e))
-            raise e
+            from grpc_tools import protoc
+        except ModuleNotFoundError as exc:
+            raise CommandError("Generate bindings with the development image (Dockerfile-dev).") from exc
+
+        root = Path(__file__).resolve().parents[3]
+        status = protoc.main([
+            'protoc', f'-I{root}', f'--python_out={root}',
+            f'--grpc_python_out={root}', str(root / 'grpc_ssm/opac.proto'),
+        ])
+        if status:
+            raise CommandError(f'protoc exited with status {status}')
